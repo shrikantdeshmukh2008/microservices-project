@@ -1,0 +1,675 @@
+{
+  "info": {
+    "_postman_id": "71003476-9e81-4af1-be69-f5aacd754309",
+    "name": "microservices-project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "41600686"
+  },
+  "item": [
+    {
+      "name": "customer-service",
+      "item": [
+        {
+          "name": "GetSingleCustomer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9091/api/v1/customers/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9091",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveCustomer",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\":\"Ajay\",\r\n    \"lastName\":\"Sharma1\",\r\n    \"email\":\"ajaysharma@gems.com111\",\r\n    \"phoneNumber\":\"9988776655\",\r\n    \"gender\":\"Male\",\r\n    \"date_of_birth\":\"11/11/2011\",\r\n    \"ereceipt_pref\":\"Print\",\r\n    \"notification_pref\":\"Print\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9091/api/v1/customers/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9091",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteCustomer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9091/api/v1/customers/delete/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9091",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "delete",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateCustomer",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"id\": 1,\r\n    \"firstName\":\"Sanjay\",\r\n    \"lastName\":\"Sharma\",\r\n    \"email\":\"sanjay@gems.com\",\r\n    \"phoneNumber\":\"9988776655\",\r\n    \"gender\":\"Male\",\r\n    \"date_of_birth\":\"11/11/2011\",\r\n    \"ereceipt_pref\":\"Print\",\r\n    \"notification_pref\":\"Print\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9091/api/v1/customers/update/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9091",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "update",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetCustomerByFirstNameEmail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9091/api/v1/customers/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9091",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllCustomers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9091/api/v1/customers/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9091",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "address-service",
+      "item": [
+        {
+          "name": "saveAddress",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":23,\r\n    \"addressRequestDtoList\":[\r\n        {\r\n            \"street\":\"7800 N. Appleton Street\",\r\n            \"city\":\"APPLETON\",\r\n            \"state\":\"WI\",\r\n            \"zipCode\":54911,\r\n            \"country\":\"US\",\r\n            \"addressType\":\"BILLING_ADDRESS\"\r\n        },\r\n         {\r\n            \"street\":\"9900 N Bluemound Dr\",\r\n            \"city\":\"APPLETON\",\r\n            \"state\":\"WI\",\r\n            \"zipCode\":54914,\r\n            \"country\":\"US\",\r\n            \"addressType\":\"SHIPPING_ADDRESS\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateAddress",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":22,\r\n    \"addressRequestDtoList\":[\r\n         {\r\n        \"id\": 8,\r\n        \"customerId\": 22,\r\n        \"street\": \"300 N. Appleton Street\",\r\n        \"city\": \"APPLETON\",\r\n        \"state\": \"WI\",\r\n        \"zipCode\": 54911,\r\n        \"country\": \"US\",\r\n          \"addressType\":\"BILLING_ADDRESS\"\r\n    },\r\n    {\r\n        \"id\": 9,\r\n        \"customerId\": 22,\r\n        \"street\": \"1811 N Bluemound Dr\",\r\n        \"city\": \"APPLETON\",\r\n        \"state\": \"WI\",\r\n        \"zipCode\": 54914,\r\n        \"country\": \"US\",\r\n         \"addressType\":\"SHIPPING_ADDRESS\"\r\n    }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/update",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "update"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllAddress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/all-address",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "all-address"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetSingleAddress",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/22",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "22"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAddressByCustomerId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/customerId/22",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "customerId",
+                "22"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteAddress",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/delete/7",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "delete",
+                "7"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "auth-service",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\":\"shrikant\",\r\n    \"lastName\":\"deshmukh\",\r\n    \"email\":\"shrikant2gmail.com\",\r\n    \"username\":\"shrikant\",\r\n    \"password\":\"shrikant\",\r\n    \"roles\":\"ADMIN,NORMAL\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9093/auth/register-user",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9093",
+              "path": [
+                "auth",
+                "register-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "generate-token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"shrikant\",\r\n    \"password\": \"shrikanttt\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9093/auth/generate-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9093",
+              "path": [
+                "auth",
+                "generate-token"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api-gateway",
+      "item": [
+        {
+          "name": "register-user",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\":\"shrinidhi\",\r\n    \"lastName\":\"deshmukh\",\r\n    \"email\":\"shrinidhi@gmail.com\",\r\n    \"username\":\"shrinidhi\",\r\n    \"password\":\"shrinidhi\",\r\n    \"roles\":\"ADMIN,NORMAL\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9090/auth/register-user",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "auth",
+                "register-user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "generate-token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\":\"shrinidhi\",\r\n    \"lastName\":\"deshmukh\",\r\n    \"email\":\"shrinidhi@gmail.com\",\r\n    \"username\":\"shrinidhi\",\r\n    \"password\":\"shrinidhi\",\r\n    \"roles\":\"ADMIN,NORMAL\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9090/auth/generate-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "auth",
+                "generate-token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SaveCustomerAPI",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstName\":\"Rahul\",\r\n    \"lastName\":\"Sharma\",\r\n    \"email\":\"rahulsharma@gems.com\",\r\n    \"phoneNumber\":\"9988776655\",\r\n    \"gender\":\"Male\",\r\n    \"date_of_birth\":\"11/11/2011\",\r\n    \"ereceipt_pref\":\"Print\",\r\n    \"notification_pref\":\"Print\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9090/api/v1/customers/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllCustomers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJzbmVoYSIsImlhdCI6MTc3MzQzNDk3OSwiZXhwIjoxNzczNDM1Mjc5LCJlbWFpbCI6InNocmlrYW50QGdtYWlsLmNvbSJ9.0LUqAqzQ7gPcAIAF5GXLx0eRp7CP2LwTdDnKbKKtYaN4gUC7gj6K5S7C0pC8bSJL",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9090/api/v1/customers/all",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetSingleAddressAPI",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJzbmVoYSIsImlhdCI6MTc3MzQzNDQxOSwiZXhwIjoxNzczNDM0NzE5LCJlbWFpbCI6InNocmlrYW50QGdtYWlsLmNvbSJ9.etDiCBrKJ140WG7-rgq4G-8gUprGRLYxkdnyvRsRr9YqIAMn6HkLNk9S9hXKvjTf",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9090/api/v1/addresses/22",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "22"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "saveAddressAPI",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":23,\r\n    \"addressRequestDtoList\":[\r\n        {\r\n            \"street\":\"7800 N. Appleton Street\",\r\n            \"city\":\"APPLETON\",\r\n            \"state\":\"WI\",\r\n            \"zipCode\":54911,\r\n            \"country\":\"US\",\r\n            \"addressType\":\"BILLING_ADDRESS\"\r\n        },\r\n         {\r\n            \"street\":\"9900 N Bluemound Dr\",\r\n            \"city\":\"APPLETON\",\r\n            \"state\":\"WI\",\r\n            \"zipCode\":54914,\r\n            \"country\":\"US\",\r\n            \"addressType\":\"SHIPPING_ADDRESS\"\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/save",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "save"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetCustomer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJzbmVoYSIsImlhdCI6MTc3MzQzNDk3OSwiZXhwIjoxNzczNDM1Mjc5LCJlbWFpbCI6InNocmlrYW50QGdtYWlsLmNvbSJ9.0LUqAqzQ7gPcAIAF5GXLx0eRp7CP2LwTdDnKbKKtYaN4gUC7gj6K5S7C0pC8bSJL",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9090/api/v1/customers/22",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "22"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAllAddresses",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJzbmVoYSIsImlhdCI6MTc3MzYyMTM3NCwiZXhwIjoxNzczNjIxNjc0LCJlbWFpbCI6InNocmlrYW50QGdtYWlsLmNvbSJ9.6YNwhDzP1GC9TNjd4CHASb7Qwzj9NEghtqwIi5vF43KJ_4nnu2OaVvEUkRLhtrzw",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9090/api/v1/addresses/all-address",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9090",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "all-address"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetAddressByCustomerIdAPI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:9092/api/v1/addresses/customerId/22",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "9092",
+              "path": [
+                "api",
+                "v1",
+                "addresses",
+                "customerId",
+                "22"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
